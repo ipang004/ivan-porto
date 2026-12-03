@@ -15,9 +15,14 @@
 	}
 
 	$effect(() => {
-		document.body.style.overflow = credential ? 'hidden' : '';
+		if (typeof document === 'undefined') return;
+		if (credential) {
+			document.body.classList.add('locked');
+		} else {
+			document.body.classList.remove('locked');
+		}
 		return () => {
-			document.body.style.overflow = '';
+			document.body.classList.remove('locked');
 		};
 	});
 </script>
@@ -29,64 +34,70 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
 		transition:fade={{ duration: 150 }}
-		class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+		class="fixed inset-0 z-[130] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
+		role="dialog"
+		tabindex="-1"
+		aria-modal="true"
+		aria-label="{credential.title} certificate"
 		onclick={onClose}
 	>
 		<div
-			transition:scale={{ duration: 150, start: 0.97 }}
-			class="relative max-w-3xl w-full bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[85vh]"
+			transition:scale={{ duration: 180, start: 0.96 }}
+			class="relative max-w-3xl w-full bg-[var(--paper)] border border-[var(--line)] rounded-[20px] overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[88vh]"
 			onclick={(e) => e.stopPropagation()}
 		>
-			<div class="relative w-full md:w-1/2 aspect-4/3 md:aspect-auto overflow-hidden bg-zinc-100 flex items-center justify-center border-b md:border-b-0 md:border-r border-zinc-200 p-4">
+			<div class="relative w-full md:w-1/2 aspect-4/3 md:aspect-auto overflow-hidden bg-[#141418] flex items-center justify-center p-5">
 				<img
 					src={credential.image}
 					alt={credential.title}
-					class="max-w-full max-h-full object-contain rounded select-none"
+					width="640"
+					height="480"
+					class="max-w-full max-h-full object-contain rounded-[10px] select-none"
 				/>
 			</div>
 
 			<div class="p-6 flex-1 flex flex-col justify-between overflow-y-auto">
 				<div class="space-y-4">
-					<div class="flex items-start justify-between gap-2">
+					<div class="flex items-start justify-between gap-3">
 						<div>
-							<span class="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">
+							<span class="mono-label inline-block px-2.5 py-0.5 rounded-full bg-[var(--lime)] text-[var(--ink)] text-[10px]">
 								{credential.category}
 							</span>
-							<h3 class="text-lg font-semibold text-zinc-900 leading-snug mt-1">
+							<h3 class="text-xl font-semibold text-[var(--ink)] leading-snug mt-2">
 								{credential.title}
 							</h3>
 						</div>
 						<button
 							type="button"
 							onclick={onClose}
-							class="text-zinc-500 hover:text-zinc-900 p-1 cursor-pointer"
+							class="mono-label px-2.5 py-1 rounded-full border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
 							aria-label="Close"
 						>
 							✕
 						</button>
 					</div>
 
-					<div class="grid grid-cols-2 gap-4 py-3 border-y border-zinc-200 text-xs">
+					<div class="grid grid-cols-2 gap-4 py-3 border-y border-[var(--line)] text-xs">
 						<div>
-							<span class="text-zinc-500 block mb-0.5">Issuer</span>
-							<span class="text-zinc-900 font-medium">{credential.issuer}</span>
+							<span class="mono-label text-[10px] text-[var(--muted)] block mb-1">Issuer</span>
+							<span class="text-[var(--ink)] font-medium text-sm">{credential.issuer}</span>
 						</div>
 						<div>
-							<span class="text-zinc-500 block mb-0.5">Date</span>
-							<span class="text-zinc-900 font-mono">{credential.date}</span>
+							<span class="mono-label text-[10px] text-[var(--muted)] block mb-1">Issued</span>
+							<span class="text-[var(--ink)] font-mono text-sm">{credential.date}</span>
 						</div>
 					</div>
 
-					<p class="text-sm text-zinc-600 leading-relaxed">
+					<p class="text-sm text-[var(--muted)] leading-relaxed">
 						{credential.description || 'No description provided.'}
 					</p>
 				</div>
 
-				<div class="pt-5 mt-5 border-t border-zinc-200 flex justify-end">
+				<div class="pt-5 mt-5 border-t border-[var(--line)] flex justify-end">
 					<button
 						type="button"
 						onclick={onClose}
-						class="text-xs px-4 py-2 rounded-lg bg-zinc-900 text-white font-medium hover:bg-black transition-colors cursor-pointer"
+						class="mono-label px-5 py-2.5 rounded-full bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--lime)] hover:text-[var(--ink)] transition-colors cursor-pointer"
 					>
 						Close
 					</button>

@@ -7,7 +7,7 @@
 	import About from '$lib/components/sections/About.svelte';
 	import Stack from '$lib/components/sections/Stack.svelte';
 	import Projects from '$lib/components/sections/Projects.svelte';
-	import CredentialsSection from '$lib/components/sections/CredentialsSection.svelte';
+	import Credentials from '$lib/components/sections/Credentials.svelte';
 	import JourneySection from '$lib/components/sections/JourneySection.svelte';
 	import ContactSection from '$lib/components/sections/ContactSection.svelte';
 	import ProjectModal from '$lib/components/modals/ProjectModal.svelte';
@@ -80,8 +80,7 @@
 
 	<Projects {projects} onOpenModal={openModal} />
 
-	<CredentialsSection {credentials} onOpenImage={(item) => (selectedCredential = item)} />
-	<SectionDivider />
+	<Credentials {credentials} onOpenImage={(item) => (selectedCredential = item)} />
 
 	<JourneySection />
 	<SectionDivider />
