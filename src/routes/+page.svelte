@@ -1,18 +1,26 @@
 <script lang="ts">
 	import Nav from '$lib/components/ui/Nav.svelte';
 	import Loader from '$lib/components/ui/Loader.svelte';
-	import Footer from '$lib/components/layout/Footer.svelte';
-	import SectionDivider from '$lib/components/layout/SectionDivider.svelte';
 	import Hero from '$lib/components/hero/Hero.svelte';
 	import About from '$lib/components/sections/About.svelte';
 	import Stack from '$lib/components/sections/Stack.svelte';
 	import Projects from '$lib/components/sections/Projects.svelte';
 	import Credentials from '$lib/components/sections/Credentials.svelte';
 	import Journey from '$lib/components/sections/Journey.svelte';
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
+	import Contact from '$lib/components/sections/Contact.svelte';
+	import Footer from '$lib/components/sections/Footer.svelte';
 	import ProjectModal from '$lib/components/modals/ProjectModal.svelte';
 	import CredentialModal from '$lib/components/modals/CredentialModal.svelte';
-	import { credentials, journey, navItems, profile, projects, stackRow1, stackRow2 } from '$lib/data';
+	import {
+		credentials,
+		journey,
+		navItems,
+		profile,
+		projects,
+		socialLinks,
+		stackRow1,
+		stackRow2
+	} from '$lib/data';
 	import type { Credential, Project } from '$lib/types/portfolio';
 
 	let activeSection = $state('about');
@@ -84,7 +92,7 @@
 
 	<Journey milestones={journey} />
 
-	<ContactSection />
+	<Contact {profile} {socialLinks} />
 
 	{#if selectedProject}
 		<ProjectModal project={selectedProject} bind:open={modalOpen} />
@@ -93,4 +101,4 @@
 	<CredentialModal credential={selectedCredential} onClose={() => (selectedCredential = null)} />
 </main>
 
-<Footer />
+<Footer {profile} />
