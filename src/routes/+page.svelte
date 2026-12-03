@@ -1,5 +1,6 @@
 <script lang="ts">
-	import NavBar from '$lib/components/layout/NavBar.svelte';
+	import Nav from '$lib/components/ui/Nav.svelte';
+	import Loader from '$lib/components/ui/Loader.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
 	import SectionDivider from '$lib/components/layout/SectionDivider.svelte';
 	import HeroSection from '$lib/components/sections/HeroSection.svelte';
@@ -10,10 +11,11 @@
 	import ContactSection from '$lib/components/sections/ContactSection.svelte';
 	import ProjectModal from '$lib/components/modals/ProjectModal.svelte';
 	import CredentialModal from '$lib/components/modals/CredentialModal.svelte';
-	import { credentials, navItems, profile, projects } from '$lib/data';
+	import { credentials, navItems, profile, projects, stackRow1 } from '$lib/data';
 	import type { Credential, Project } from '$lib/types/portfolio';
 
 	let activeSection = $state('about');
+	let heroPlay = $state(false);
 	let selectedProject = $state<Project | null>(null);
 	let modalOpen = $state(false);
 	let selectedCredential = $state<Credential | null>(null);
@@ -59,9 +61,11 @@
 	/>
 </svelte:head>
 
-<NavBar {activeSection} items={navItems} {profile} onNavigate={scrollTo} />
+<Loader {profile} topTechs={stackRow1} onComplete={() => (heroPlay = true)} />
 
-<main class="min-h-screen text-zinc-900 relative overflow-x-clip">
+<Nav {activeSection} items={navItems} {profile} onNavigate={scrollTo} />
+
+<main class="min-h-screen text-[var(--ink)] relative overflow-x-clip" data-hero-play={heroPlay}>
 	<HeroSection {profile} onNavigate={scrollTo} />
 	<SectionDivider />
 
