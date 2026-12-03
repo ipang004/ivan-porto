@@ -81,7 +81,7 @@
 			index="03"
 			label="Projects — {projects.length}"
 			title={['Selected', 'work.']}
-			meta="PRODUCTION INDEX"
+			meta="PROJECT INDEX"
 		/>
 
 		<!-- Desktop Editorial Index -->

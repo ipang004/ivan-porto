@@ -30,7 +30,6 @@
 	let clockText = $state('');
 
 	const shortYear = $derived(String(new Date().getFullYear()).slice(-2));
-	const city = $derived(profile.location.split(',')[0]?.trim() || profile.location);
 
 	const nameLines = $derived.by(() => {
 		const parts = profile.name.trim().split(/\s+/);
@@ -125,9 +124,8 @@
 				I build <RollingWord words={rollingWords} />
 			</div>
 			<p class="lead rr" style="--d:800">
-				Frontend developer based in {city}. I build production web platforms — from academic
-				repositories to national education portals — working primarily with <b>{profile.focus}</b>
-				and modern web tooling.
+				I build web platforms — from academic repositories to public education portals — working
+				primarily with <b>{profile.focus}</b> and modern web tooling.
 			</p>
 			<div class="cta rr" style="--d:920">
 				<a

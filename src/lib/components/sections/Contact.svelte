@@ -46,7 +46,7 @@
 <section id="contact" class="contact-sec">
 	<div class="contact-ghost" aria-hidden="true">
 		<GhostMarquee
-			text="ACCESS GRANTED — LET'S BUILD TOGETHER — {profile.location.toUpperCase()} — "
+			text="LET'S WORK TOGETHER — {profile.name.toUpperCase()} — FRONTEND & WEB INTERFACES — "
 			inverted={true}
 			size="hero"
 		/>

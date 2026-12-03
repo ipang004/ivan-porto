@@ -43,7 +43,7 @@
 			pick('tailwind', 'Tailwind CSS'),
 			{ id: 'status', label: statusLabel, bg: '#d7ff3f', fg: '#111114' },
 			pick('vite', 'Vite'),
-			{ id: 'location', label: profile.location, bg: '#ffffff', fg: '#111114' }
+			pick('git', 'Git')
 		];
 	});
 

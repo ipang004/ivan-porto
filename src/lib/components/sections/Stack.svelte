@@ -206,7 +206,7 @@
 		<SectionHeader
 			index="02"
 			label="Stack"
-			title={['Daily', 'instruments.']}
+			title={['Tools &', 'stack.']}
 			meta="{allStickers.length} TECHNOLOGIES"
 		/>
 

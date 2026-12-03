@@ -21,7 +21,6 @@
 	let progress = $state(1);
 	let photoFailed = $state(false);
 
-	const city = $derived(profile.location.split(',')[0]?.trim() || profile.location);
 	const statusDisplay = $derived(
 		profile.status === 'work_in_company' ? 'PT Yapindo Jaya Abadi' : 'Open to opportunities'
 	);
@@ -32,14 +31,8 @@
 	}
 
 	const tokens = $derived.by<StatementToken[]>(() => {
-		const raw = `I'm ${profile.name}, a ${profile.role} based in ${city}. I build production web platforms for publishing, education, and internal operations — focusing on clear structure, steady performance, and interfaces that feel natural to use.`;
-		const highlights = new Set([
-			'production',
-			'platforms',
-			'clear',
-			'steady',
-			'natural'
-		]);
+		const raw = `I'm ${profile.name}, a ${profile.role} building web platforms for publishing, education, and internal teams — focusing on clear structure, steady performance, and interfaces that feel natural to use.`;
+		const highlights = new Set(['platforms', 'clear', 'steady', 'natural']);
 		return raw.split(' ').map((word) => ({
 			text: word,
 			highlight: highlights.has(word.replace(/[.,—]/g, ''))
@@ -116,7 +109,7 @@
 
 <section id="about" bind:this={sectionEl} class="about-sec">
 	<div class="ag-container">
-		<SectionHeader index="01" label="About" title={['Built for', 'production.']} meta={profile.location} />
+		<SectionHeader index="01" label="About" title={['About', 'me.']} meta="PROFILE" />
 
 		<div class="about-grid">
 			<div class="statement-col">
@@ -152,8 +145,8 @@
 							<div class="photo-fallback">{profile.name}</div>
 						{/if}
 						<figcaption class="mono-label photo-cap">
-							<span>ID // {profile.name.toUpperCase()}</span>
-							<span>{city.toUpperCase()}</span>
+							<span>{profile.name.toUpperCase()}</span>
+							<span>{profile.role.toUpperCase()}</span>
 						</figcaption>
 					</figure>
 

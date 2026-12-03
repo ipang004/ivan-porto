@@ -22,7 +22,7 @@
 			hour12: false
 		});
 		const tick = () => {
-			clockText = `${profile.location}  ${fmt.format(new Date())} WIB`;
+			clockText = `LOCAL TIME  ${fmt.format(new Date())} WIB`;
 		};
 		tick();
 		const timer = setInterval(tick, 1000);
