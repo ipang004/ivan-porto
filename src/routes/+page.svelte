@@ -5,7 +5,7 @@
 	import SectionDivider from '$lib/components/layout/SectionDivider.svelte';
 	import Hero from '$lib/components/hero/Hero.svelte';
 	import About from '$lib/components/sections/About.svelte';
-	import StackSection from '$lib/components/sections/StackSection.svelte';
+	import Stack from '$lib/components/sections/Stack.svelte';
 	import ProjectsSection from '$lib/components/sections/ProjectsSection.svelte';
 	import CredentialsSection from '$lib/components/sections/CredentialsSection.svelte';
 	import JourneySection from '$lib/components/sections/JourneySection.svelte';
@@ -76,8 +76,7 @@
 		credentialCount={credentials.length}
 	/>
 
-	<StackSection />
-	<SectionDivider />
+	<Stack coreStack={stackRow1} toolingStack={stackRow2} />
 
 	<ProjectsSection {projects} onOpenModal={openModal} />
 	<SectionDivider />
