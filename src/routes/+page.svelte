@@ -4,6 +4,7 @@
 	import Footer from '$lib/components/layout/Footer.svelte';
 	import SectionDivider from '$lib/components/layout/SectionDivider.svelte';
 	import Hero from '$lib/components/hero/Hero.svelte';
+	import About from '$lib/components/sections/About.svelte';
 	import StackSection from '$lib/components/sections/StackSection.svelte';
 	import ProjectsSection from '$lib/components/sections/ProjectsSection.svelte';
 	import CredentialsSection from '$lib/components/sections/CredentialsSection.svelte';
@@ -67,7 +68,13 @@
 
 <main class="min-h-screen text-[var(--ink)] relative overflow-x-clip" data-hero-play={heroPlay}>
 	<Hero {profile} {stackRow1} {stackRow2} play={heroPlay} onNavigate={scrollTo} />
-	<SectionDivider />
+
+	<About
+		{profile}
+		projectCount={projects.length}
+		stackCount={stackRow1.length + stackRow2.length}
+		credentialCount={credentials.length}
+	/>
 
 	<StackSection />
 	<SectionDivider />
