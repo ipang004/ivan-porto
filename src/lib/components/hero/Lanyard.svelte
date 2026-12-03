@@ -1,17 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { createRope, type Rope } from '$lib/physics/rope';
-	import type { Profile, TechItem } from '$lib/types/portfolio';
+	import type { Profile } from '$lib/types/portfolio';
 
 	let {
 		profile,
-		topTechs,
 		heroEl,
 		play = false,
 		onMetrics
 	}: {
 		profile: Profile;
-		topTechs: TechItem[];
 		heroEl: HTMLElement | null;
 		play?: boolean;
 		onMetrics?: (metrics: { anchorX: number; ropeLen: number; isSmall: boolean }) => void;
@@ -24,13 +22,12 @@
 	let cardVisible = $state(false);
 	let photoFailed = $state(false);
 
-	const clearanceItems = $derived.by(() => {
-		const picked = topTechs
-			.filter((t) => ['svelte', 'ts', 'tailwind'].includes(t.slug))
-			.map((t) => (t.slug === 'svelte' ? 'SvelteKit' : t.name));
-		const list = picked.length > 0 ? picked : topTechs.slice(0, 3).map((t) => t.name);
-		return [...list, profile.focus];
-	});
+	const clearanceItems = [
+		'Frontend Architecture',
+		'UI & Interaction',
+		'Responsive Platforms',
+		'Web Performance'
+	];
 
 	let rope: Rope | null = null;
 	let width = 0;
@@ -351,7 +348,7 @@
 
 			<span class="face back">
 				<span class="back-eyebrow">CLEARANCE</span>
-				<span class="back-headline">Production access. All areas.</span>
+				<span class="back-headline">Frontend &amp; Product UI.</span>
 				<ul class="back-list">
 					{#each clearanceItems as item (item)}
 						<li>&gt; {item}</li>

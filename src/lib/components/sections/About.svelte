@@ -32,22 +32,17 @@
 	}
 
 	const tokens = $derived.by<StatementToken[]>(() => {
-		const raw = `I'm ${profile.name}, a ${profile.role} based in ${city}. I build production web platforms with ${profile.focus}, turning complex publishing and education workflows into fast, clear interfaces people enjoy using.`;
+		const raw = `I'm ${profile.name}, a ${profile.role} based in ${city}. I build production web platforms for publishing, education, and internal operations — focusing on clear structure, steady performance, and interfaces that feel natural to use.`;
 		const highlights = new Set([
-			profile.name,
 			'production',
-			'SvelteKit',
-			'TypeScript',
-			'fast,',
+			'platforms',
 			'clear',
-			'interfaces'
+			'steady',
+			'natural'
 		]);
 		return raw.split(' ').map((word) => ({
 			text: word,
-			highlight:
-				highlights.has(word) ||
-				highlights.has(word.replace(/[.,]/g, '')) ||
-				profile.focus.split(/\s+/).some((f) => f.length > 2 && word.includes(f))
+			highlight: highlights.has(word.replace(/[.,—]/g, ''))
 		}));
 	});
 
@@ -163,8 +158,8 @@
 					</figure>
 
 					<p class="about-note">
-						Focused on maintainable frontend architecture, accessible UI interactions, and fast
-						static-first delivery across academic, government, and corporate platforms.
+						I care about readable codebases, responsive layouts, and shipping steady frontend
+						features that hold up well as products grow.
 					</p>
 				</div>
 			</div>

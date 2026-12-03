@@ -64,8 +64,8 @@
 		</div>
 
 		<p class="contact-lead" use:reveal={{ delay: 80 }}>
-			Open to frontend engineering roles, product collaborations, or conversations about
-			{profile.focus} and web craft.
+			Open to frontend engineering roles, product collaborations, or a straightforward conversation
+			about building for the web.
 		</p>
 
 		{#if emailAddress}

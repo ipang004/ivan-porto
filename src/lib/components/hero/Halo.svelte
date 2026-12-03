@@ -17,7 +17,7 @@
 	let haloEl = $state<HTMLDivElement | null>(null);
 
 	const city = $derived(profile.location.split(',')[0]?.trim() || profile.location);
-	const ringText = $derived(`${profile.role} • ${city} • ${profile.focus} • `);
+	const ringText = $derived(`${profile.role} • ${city} • Web Engineering • `);
 
 	onMount(() => {
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

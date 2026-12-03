@@ -40,12 +40,12 @@
 		return [first, last];
 	});
 
-	const ghostText = 'FRONTEND — SVELTEKIT — TYPESCRIPT — TAILWIND — ';
+	const ghostText = 'FRONTEND — INTERFACES — WEB PLATFORMS — DESIGN SYSTEMS — ';
 	const rollingWords = [
-		'smooth interfaces',
-		'fast platforms',
-		'scalable SaaS',
-		'typed, clean code'
+		'clean interfaces',
+		'fast web platforms',
+		'thoughtful UI',
+		'reliable frontends'
 	];
 
 	function handleMetrics(m: { anchorX: number; ropeLen: number; isSmall: boolean }) {
@@ -106,7 +106,7 @@
 
 	<Halo {profile} {anchorX} anchorY={haloY} {play} />
 
-	<Lanyard {profile} topTechs={stackRow1} {heroEl} {play} onMetrics={handleMetrics} />
+	<Lanyard {profile} {heroEl} {play} onMetrics={handleMetrics} />
 
 	<StickerPile {profile} {stackRow1} {stackRow2} {heroEl} {play} />
 
@@ -125,9 +125,9 @@
 				I build <RollingWord words={rollingWords} />
 			</div>
 			<p class="lead rr" style="--d:800">
-				Frontend developer based in {city}. I build production web platforms with
-				<b>{profile.focus}</b>, from academic repositories to national education sites, and I enjoy
-				learning new things in web development along the way.
+				Frontend developer based in {city}. I build production web platforms — from academic
+				repositories to national education portals — working primarily with <b>{profile.focus}</b>
+				and modern web tooling.
 			</p>
 			<div class="cta rr" style="--d:920">
 				<a
