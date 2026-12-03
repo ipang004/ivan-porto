@@ -52,6 +52,7 @@
 	let spawned = false;
 	let world: StickerWorld | null = null;
 	let timers: ReturnType<typeof setTimeout>[] = [];
+	let containerRef: HTMLElement | null = null;
 
 	function clearTimers() {
 		for (const t of timers) clearTimeout(t);
@@ -59,10 +60,10 @@
 	}
 
 	function spawnAll() {
-		if (!world || !heroEl || staticMode) return;
+		if (!world || !containerRef || staticMode) return;
 		clearTimers();
 		world.clearBodies();
-		const rect = heroEl.getBoundingClientRect();
+		const rect = containerRef.getBoundingClientRect();
 		const w = rect.width;
 		const small = w < 900;
 
@@ -97,7 +98,9 @@
 	});
 
 	onMount(() => {
-		if (!heroEl) return;
+		const container = heroEl ?? stickerEls[0]?.parentElement ?? null;
+		if (!container) return;
+		containerRef = container;
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -117,14 +120,14 @@
 			},
 			{ rootMargin: '120px 0px' }
 		);
-		observer.observe(heroEl);
+		observer.observe(container);
 
 		const resizeObserver = new ResizeObserver(() => {
-			if (!world || !heroEl) return;
-			const r = heroEl.getBoundingClientRect();
+			if (!world || !container) return;
+			const r = container.getBoundingClientRect();
 			world.setBounds(r.width, r.height, 10);
 		});
-		resizeObserver.observe(heroEl);
+		resizeObserver.observe(container);
 
 		function onVisibilityChange() {
 			hidden = document.hidden;
@@ -141,10 +144,10 @@
 				return;
 			}
 			world = created;
-			const r = heroEl.getBoundingClientRect();
+			const r = container.getBoundingClientRect();
 			world.setBounds(r.width, r.height, 10);
 			if (fine) {
-				world.enableMouse(heroEl, 0.22);
+				world.enableMouse(container, 0.22);
 			}
 			if (play && !spawned) {
 				spawnAll();

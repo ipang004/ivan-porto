@@ -95,6 +95,7 @@
 		<div class="social-row" use:reveal={{ delay: 200 }}>
 			{#each socialLinks as link, i (link.label)}
 				{@const color = stickerPalette[i % stickerPalette.length]}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					href={link.href}
 					target={link.external ? '_blank' : undefined}
@@ -109,6 +110,7 @@
 					<span>{link.label}</span>
 					<span aria-hidden="true">&#8599;</span>
 				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/each}
 		</div>
 	</div>

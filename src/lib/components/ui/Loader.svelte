@@ -143,7 +143,7 @@
 		onclick={finish}
 	>
 		<div class="box" role="status" aria-live="polite">
-			<pre>{#each lines.slice(0, visibleLineCount) as line (line.prefix + line.value)}{line.prefix}{#if line.value}<b class:lime={line.highlight}>{line.value}</b>{/if}{'\n'}{/each}</pre>
+			<pre>{#each lines.slice(0, visibleLineCount) as line (line.prefix + line.value)}<span class="log-line">{line.prefix}{#if line.value}<b class:lime={line.highlight}>{line.value}</b>{/if}</span>{/each}</pre>
 			<div class="bar">
 				<i class:active={barActive}></i>
 			</div>
@@ -193,6 +193,9 @@
 	}
 	pre b.lime {
 		color: var(--lime);
+	}
+	.log-line {
+		display: block;
 	}
 	.bar {
 		height: 3px;

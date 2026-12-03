@@ -87,6 +87,7 @@
 		<!-- Desktop Editorial Index -->
 		<div
 			class="proj-list"
+			role="list"
 			class:has-hover={hoveredIndex !== null}
 			onpointerleave={() => (hoveredIndex = null)}
 		>

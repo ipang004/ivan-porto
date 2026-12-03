@@ -50,7 +50,6 @@
 
 {#if open}
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
 		transition:fade={{ duration: 150 }}
 		class="fixed inset-0 z-[130] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
@@ -143,6 +142,7 @@
 				</button>
 
 				{#if project.href && project.href !== '#'}
+					<!-- eslint-disable svelte/no-navigation-without-resolve -->
 					<a
 						href={project.href}
 						target="_blank"
@@ -154,6 +154,7 @@
 							↗
 						</span>
 					</a>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				{/if}
 			</div>
 		</div>

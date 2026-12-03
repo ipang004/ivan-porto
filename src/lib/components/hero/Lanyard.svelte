@@ -64,7 +64,8 @@
 	});
 
 	onMount(() => {
-		if (!canvasEl || !heroEl) return;
+		const container = heroEl ?? canvasEl?.parentElement ?? null;
+		if (!canvasEl || !container) return;
 		const ctx = canvasEl.getContext('2d');
 		if (!ctx) return;
 
@@ -97,13 +98,13 @@
 		let rafId = 0;
 
 		function getHeroPoint(e: PointerEvent) {
-			const rect = heroEl!.getBoundingClientRect();
+			const rect = container!.getBoundingClientRect();
 			return { x: e.clientX - rect.left, y: e.clientY - rect.top };
 		}
 
 		function resize() {
-			if (!heroEl || !canvasEl || !ctx || !rope) return;
-			const rect = heroEl.getBoundingClientRect();
+			if (!container || !canvasEl || !ctx || !rope) return;
+			const rect = container.getBoundingClientRect();
 			width = rect.width;
 			height = rect.height;
 			canvasEl.width = Math.round(width * dpr);
@@ -238,10 +239,10 @@
 			},
 			{ rootMargin: '120px 0px' }
 		);
-		observer.observe(heroEl);
+		observer.observe(container);
 
 		const resizeObserver = new ResizeObserver(() => resize());
-		resizeObserver.observe(heroEl);
+		resizeObserver.observe(container);
 
 		function onVisibilityChange() {
 			hidden = document.hidden;

@@ -136,7 +136,7 @@
 							{:else}
 								{token.text}
 							{/if}
-						</span>{' '}
+						</span>
 					{/each}
 				</p>
 
@@ -217,6 +217,8 @@
 		margin: 0;
 	}
 	.st-word {
+		display: inline-block;
+		margin-right: 0.26em;
 		transition: opacity 0.12s linear;
 	}
 	.st-mark {

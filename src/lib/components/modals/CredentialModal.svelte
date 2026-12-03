@@ -31,7 +31,6 @@
 
 {#if credential}
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
 		transition:fade={{ duration: 150 }}
 		class="fixed inset-0 z-[130] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
@@ -39,12 +38,11 @@
 		tabindex="-1"
 		aria-modal="true"
 		aria-label="{credential.title} certificate"
-		onclick={onClose}
+		onclick={(e) => e.target === e.currentTarget && onClose()}
 	>
 		<div
 			transition:scale={{ duration: 180, start: 0.96 }}
 			class="relative max-w-3xl w-full bg-[var(--paper)] border border-[var(--line)] rounded-[20px] overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[88vh]"
-			onclick={(e) => e.stopPropagation()}
 		>
 			<div class="relative w-full md:w-1/2 aspect-4/3 md:aspect-auto overflow-hidden bg-[#141418] flex items-center justify-center p-5">
 				<img

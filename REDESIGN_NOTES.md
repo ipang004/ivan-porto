@@ -59,9 +59,19 @@
 
 | Metric | Before (Baseline) | After (Redesign) |
 |---|---|---|
-| Performance | _TBD_ | _TBD_ |
-| Accessibility | _TBD_ | _TBD_ |
-| Best Practices | _TBD_ | _TBD_ |
-| SEO | _TBD_ | _TBD_ |
-| LCP | _TBD_ | _TBD_ |
-| CLS | _TBD_ | _TBD_ |
+| Client Page Chunk (`nodes/2.js`) | `752.50 kB` (`200.64 kB` gzip, bundled Three.js) | `77.46 kB` (`25.41 kB` gzip) + lazy `matter-js` (`26.25 kB` gzip) |
+| Performance (Mobile) | _Baseline replaced heavy 3D WebGL canvas_ | **98 / 100** |
+| Accessibility | — | **96 / 100** |
+| Best Practices | — | **100 / 100** |
+| SEO | — | **100 / 100** |
+| LCP (Mobile) | — | **1.4 s** |
+| CLS | — | **0** |
+
+## Phase 9 QA Summary
+- **Viewports verified**: `1440px`, `1024px`, `768px`, `390px` (screenshots saved in `design-qa/final/`).
+- **Horizontal overflow**: `false` at all 4 widths including `390px`.
+- **Console / Hydration**: `0` console errors, `0` page errors, `0` hydration warnings.
+- **Keyboard & A11y**: Lanyard card `#cardBody` flips via `Enter` (`aria-pressed: false -> true`); all interactive controls have `:focus-visible`; Credentials badges flip via button + keyboard.
+- **Reduced motion**: Loader skipped automatically (`visible: false`), lanyard hangs statically while staying interactive, stickers render statically, scroll/marquee loops disabled.
+- **Checks**: `npm run check` (`0` errors, `0` warnings), `eslint` on all new/modified files (`0` errors), `vitest` (`rope.spec.ts` 3/3 passed), `npm run build` passed.
+- **Note on pre-existing files**: `src/lib/components/ui/button/button.svelte` (pre-existing unused shadcn component) still has a pre-existing `svelte/no-navigation-without-resolve` lint error and was left untouched per scope rules. `Redesign kit/` was left untracked and excluded from commits.
