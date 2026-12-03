@@ -1,4 +1,4 @@
-import type { NavItem, Profile, Project, StackGroup, Credential } from './types';
+import type { Credential, NavItem, Profile, Project, SocialLink, TechItem } from '$lib/types/portfolio';
 
 export const profile: Profile = {
 	name: 'Ivan Maldini',
@@ -7,6 +7,38 @@ export const profile: Profile = {
 	location: 'Jakarta, ID',
 	status: 'work_in_company'
 };
+
+export const navItems: NavItem[] = [
+	{ id: 'about', label: 'About' },
+	{ id: 'stack', label: 'Stack' },
+	{ id: 'projects', label: 'Projects' },
+	{ id: 'credentials', label: 'Credentials' },
+	{ id: 'journey', label: 'Journey' },
+	{ id: 'contact', label: 'Contact' }
+];
+
+export const stackRow1: TechItem[] = [
+	{ name: 'HTML5', slug: 'html' },
+	{ name: 'CSS3', slug: 'css' },
+	{ name: 'JavaScript', slug: 'js' },
+	{ name: 'TypeScript', slug: 'ts' },
+	{ name: 'Svelte', slug: 'svelte' },
+	{ name: 'Tailwind CSS', slug: 'tailwind' },
+	{ name: 'PHP', slug: 'php' },
+	{ name: 'Laravel', slug: 'laravel' },
+	{ name: 'Node.js', slug: 'nodejs' },
+	{ name: 'MySQL', slug: 'mysql' }
+];
+
+export const stackRow2: TechItem[] = [
+	{ name: 'Git', slug: 'git' },
+	{ name: 'GitHub', slug: 'github' },
+	{ name: 'Vite', slug: 'vite' },
+	{ name: 'pnpm', slug: 'pnpm' },
+	{ name: 'VS Code', slug: 'vscode' },
+	{ name: 'Postman', slug: 'postman' },
+	{ name: 'Vercel', slug: 'vercel' }
+];
 
 export const projects: Project[] = [
 	{
@@ -17,10 +49,8 @@ export const projects: Project[] = [
 			'An official parenting education platform by BKKBN designed to help Indonesian parents support their children’s growth and development while contributing to stunting prevention. The platform provides access to educational articles, instructional videos, expert consultations, and interactive 3D flipbook guides, making trusted parenting resources more accessible in one place.',
 		tags: ['php', 'wordpress', 'javascript', 'tailwind'],
 		stackIcons: ['php', 'wordpress', 'javascript', 'tailwind'],
-		image: '/projects/bkkbn/cover.png',
-		images: [
-			'/projects/bkkbn/cover.png'
-		],
+		image: '/projects/bkkbn/cover.webp',
+		images: ['/projects/bkkbn/cover.webp'],
 		environment: 'Live Site',
 		href: 'https://www.orangtuahebat.id/'
 	},
@@ -32,10 +62,8 @@ export const projects: Project[] = [
 			'An academic collaboration platform that brings together lecturers, students, researchers, and professionals across Indonesia. It supports collaborative research, scientific publications, community engagement programs, academic memberships, and multilingual content to encourage wider collaboration between institutions.',
 		tags: ['php', 'wordpress', 'javascript', 'tailwind'],
 		stackIcons: ['php', 'wordpress', 'javascript', 'tailwind'],
-		image: '/projects/yapscholn/cover.png',
-		images: [
-			'/projects/yapscholn/cover.png'
-		],
+		image: '/projects/yapscholn/cover.webp',
+		images: ['/projects/yapscholn/cover.webp'],
 		environment: 'Live Site',
 		href: 'https://yapscholn.com/'
 	},
@@ -48,9 +76,7 @@ export const projects: Project[] = [
 		tags: ['SvelteKit', 'TypeScript', 'Tailwind'],
 		stackIcons: ['svelte', 'typescript', 'tailwind'],
 		image: '/projects/cideka/cover.webp',
-		images: [
-			'/projects/cideka/cover.webp'
-		],
+		images: ['/projects/cideka/cover.webp'],
 		environment: 'Refactored (Live)',
 		href: 'https://cideka.com/'
 	},
@@ -62,38 +88,23 @@ export const projects: Project[] = [
 			'A centralized digital repository that brings together academic publications from multiple publishing brands under PT Bukuloka Literasi Bangsa. It enables lecturers, students, and researchers to search publications, preview PDF documents instantly, and generate citation references automatically for academic use.',
 		tags: ['svelte', 'typescript', 'tailwind'],
 		stackIcons: ['svelte', 'typescript', 'tailwind'],
-		image: '/projects/repository/cover.png',
-		images: [
-			'/projects/repository/cover.png'
-		],
+		image: '/projects/repository/cover.webp',
+		images: ['/projects/repository/cover.webp'],
 		environment: 'Live Site',
 		href: 'https://books.bukuloka.com/'
-	}
-];
-
-export const stack: StackGroup[] = [
-	{
-		group: 'core',
-		items: [
-			{ name: 'Svelte', note: 'Component & reactivity model' },
-			{ name: 'SvelteKit', note: 'Routing, SSR, data loading' },
-			{ name: 'TypeScript', note: 'Type safety di seluruh proyek' }
-		]
 	},
 	{
-		group: 'styling',
-		items: [
-			{ name: 'Tailwind CSS', note: 'Utility-first styling' },
-			{ name: 'shadcn-svelte', note: 'Komponen UI yang bisa di-custom penuh' }
-		]
-	},
-	{
-		group: 'tooling',
-		items: [
-			{ name: 'Vite', note: 'Dev server & bundler' },
-			{ name: 'Git', note: 'Version control' },
-			{ name: 'Express', note: 'Proxy server untuk kasus khusus' }
-		]
+		name: 'Yapindo',
+		description:
+			'Official company and digital publishing platform for PT Yapindo Jaya Abadi showcasing educational services, publications, and institutional solutions.',
+		detail:
+			'The official web platform for PT Yapindo Jaya Abadi, built to present company profiles, academic publishing programs, educational services, and institutional partnerships with a clean, responsive, and high-performance frontend architecture.',
+		tags: ['SvelteKit', 'TypeScript', 'Tailwind'],
+		stackIcons: ['svelte', 'typescript', 'tailwind'],
+		image: '/projects/yapindo.co.id/cover.webp',
+		images: ['/projects/yapindo.co.id/cover.webp'],
+		environment: 'Live Site',
+		href: 'https://yapindo.co.id/'
 	}
 ];
 
@@ -104,7 +115,8 @@ export const credentials: Credential[] = [
 		date: '2025',
 		image: '/certificate/LKS.jpeg',
 		category: 'award',
-		description: "Received the First Honorable Mention (4th Place) at the West Jakarta City-Level Vocational High School Skills Competition (LKS) in the Web Technologies category. The competition evaluated participants' skills in UI/UX design, frontend web development, and responsive backend integration."
+		description:
+			"Received the First Honorable Mention (4th Place) at the West Jakarta City-Level Vocational High School Skills Competition (LKS) in the Web Technologies category. The competition evaluated participants' skills in UI/UX design, frontend web development, and responsive backend integration."
 	},
 	{
 		title: 'Internship - Web Developer',
@@ -112,14 +124,19 @@ export const credentials: Credential[] = [
 		date: '2026',
 		image: '/certificate/PKL.png',
 		category: 'pkl',
-		description: 'Completed a web development internship at PT Yapindo Jaya Abadi. Contributed to the development of web applications by fixing UI issues, implementing frontend features, creating interface designs in Figma, and supporting content and data management. Collaborated with the development team while following industry-standard development practices.'
+		description:
+			'Completed a web development internship at PT Yapindo Jaya Abadi. Contributed to the development of web applications by fixing UI issues, implementing frontend features, creating interface designs in Figma, and supporting content and data management. Collaborated with the development team while following industry-standard development practices.'
 	}
 ];
 
-export const navItems: NavItem[] = [
-	{ id: 'about', label: 'about.tsx' },
-	{ id: 'projects', label: 'projects.tsx' },
-	{ id: 'credentials', label: 'credentials.json' },
-	{ id: 'journey', label: 'journey.ts' },
-	{ id: 'contact', label: 'contact.ts' }
+export const socialLinks: SocialLink[] = [
+	{ label: 'Email', href: 'mailto:imaldini328@gmail.com', icon: 'logos:google-gmail', external: false },
+	{ label: 'GitHub', href: 'https://github.com/ipang004', icon: 'line-md:github-loop', external: true },
+	{ label: 'LinkedIn', href: 'https://linkedin.com/in/ivan-maldini', icon: 'selfhst:linkedin', external: true },
+	{ label: 'Instagram', href: 'https://www.instagram.com/vmald_/', icon: 'skill-icons:instagram', external: true }
 ];
+
+export function getSkillIconUrl(slugs: string | string[], theme: 'light' | 'dark' = 'light'): string {
+	const list = Array.isArray(slugs) ? slugs.join(',') : slugs;
+	return `https://skillicons.dev/icons?i=${list}&theme=${theme}`;
+}

@@ -2,10 +2,10 @@
 	import { onMount } from 'svelte';
 	import * as THREE from 'three';
 	import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-	import { createBadgeTexture } from './lanyard/badge-texture';
-	import { buildHolderCase } from './lanyard/holder-case';
-	import { createLanyardStrap } from './lanyard/strap';
-	import { createPhysicsController } from './lanyard/physics';
+	import { createBadgeTexture } from './badge-texture';
+	import { buildHolderCase } from './holder-case';
+	import { createLanyardStrap } from './strap';
+	import { createPhysicsController } from './physics';
 
 	let containerEl = $state<HTMLDivElement | null>(null);
 	let isDragging = $state(false);
@@ -21,12 +21,12 @@
 		const scene = new THREE.Scene();
 
 		const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
-		camera.position.set(0, -0.35, 9.0);
+		camera.position.set(0, -0.25, 10.8);
 
 		const renderer = new THREE.WebGLRenderer({
 			antialias: true,
 			alpha: true,
-			powerPreference: 'high-performance'
+			powerPreference: 'default'
 		});
 		// Optimized pixel ratio to prevent GPU fill-rate lag on high-DPI retina screens
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -35,21 +35,17 @@
 		renderer.toneMappingExposure = 1.2;
 		containerEl.appendChild(renderer.domElement);
 
-		// --- Lighting ---
-		const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
-		scene.add(ambientLight);
+		// --- Balanced Studio Lighting (Realistic depth & soft highlights) ---
+		const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x94a3b8, 1.35);
+		scene.add(hemiLight);
 
-		const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
-		keyLight.position.set(4, 5, 5);
+		const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.2);
+		keyLight.position.set(3.5, 5.5, 5.5);
 		scene.add(keyLight);
 
-		const rimLight = new THREE.DirectionalLight(0xa0c4ff, 1.8);
-		rimLight.position.set(-4, -1, -2);
+		const rimLight = new THREE.DirectionalLight(0xbfdbfe, 1.4);
+		rimLight.position.set(-4.5, 1.5, -2.5);
 		scene.add(rimLight);
-
-		const topLight = new THREE.DirectionalLight(0xffffff, 1.8);
-		topLight.position.set(0, 6, 2);
-		scene.add(topLight);
 
 		// Environment map for metallic clip reflections
 		const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -143,16 +139,16 @@
 		});
 
 		// --- Lanyard Strap (Zero-Allocation In-Place Vertex Buffer) ---
-		const loopApex = new THREE.Vector3(0, 3.2, -0.06);
+		const loopApex = new THREE.Vector3(0, 4.4, -0.06);
 		const loopHalfWidth = 0.25;
 		const strap = createLanyardStrap(loopApex, loopHalfWidth, 0.105);
 		scene.add(strap.group);
 
 		// --- Physics & Interaction Controller ---
 		const physics = createPhysicsController(containerEl, camera, cardGroup, loopApex, {
-			restingY: -1.25,
-			targetLen: 4.45,
-			maxLen: 5.3,
+			restingY: -1.15,
+			targetLen: 5.55,
+			maxLen: 6.4,
 			onDragChange: (val) => (isDragging = val),
 			onHoverChange: (val) => (isHovered = val)
 		});
@@ -164,13 +160,13 @@
 			const height = containerEl.clientHeight;
 			camera.aspect = width / height;
 
-			// Dynamically adjust camera distance on narrow mobile viewports so the card is perfectly framed
+			// Dynamically adjust camera distance so the card & strap never clip horizontally
 			if (width < 340) {
-				camera.position.z = 9.8;
-			} else if (width < 400) {
-				camera.position.z = 9.4;
+				camera.position.z = 12.2;
+			} else if (width < 420) {
+				camera.position.z = 11.4;
 			} else {
-				camera.position.z = 9.0;
+				camera.position.z = 10.6;
 			}
 
 			camera.updateProjectionMatrix();
@@ -181,19 +177,41 @@
 		resizeObserver.observe(containerEl);
 		handleResize();
 
+		let isRunning = false;
+
+		function startLoop() {
+			if (isRunning || !isIntersecting || document.hidden) return;
+			isRunning = true;
+			lastTime = performance.now();
+			animFrameId = requestAnimationFrame(animate);
+		}
+
+		function stopLoop() {
+			if (!isRunning) return;
+			isRunning = false;
+			cancelAnimationFrame(animFrameId);
+		}
+
 		const observer = new IntersectionObserver(([entry]) => {
 			isIntersecting = entry.isIntersecting;
+			if (isIntersecting) startLoop();
+			else stopLoop();
 		});
 		observer.observe(containerEl);
+
+		function handleVisibilityChange() {
+			if (document.hidden) stopLoop();
+			else startLoop();
+		}
+		document.addEventListener('visibilitychange', handleVisibilityChange);
 
 		// --- Render Loop ---
 		let lastTime = performance.now();
 		const clipWorldPos = new THREE.Vector3();
 
 		function animate() {
+			if (!isRunning) return;
 			animFrameId = requestAnimationFrame(animate);
-
-			if (!isIntersecting) return;
 
 			const now = performance.now();
 			const dt = Math.min((now - lastTime) / 1000, 0.033);
@@ -212,10 +230,11 @@
 			renderer.render(scene, camera);
 		}
 
-		animate();
+		startLoop();
 
 		return () => {
-			cancelAnimationFrame(animFrameId);
+			stopLoop();
+			document.removeEventListener('visibilitychange', handleVisibilityChange);
 			resizeObserver.disconnect();
 			observer.disconnect();
 			physics.destroy();
@@ -228,7 +247,7 @@
 	});
 </script>
 
-<div class="relative w-full h-[500px] sm:h-[620px] lg:h-[780px] flex items-center justify-center select-none overflow-visible">
+<div class="relative w-full h-[460px] sm:h-[540px] lg:h-[620px] flex items-center justify-center select-none overflow-visible">
 	<div
 		bind:this={containerEl}
 		class="w-full h-full {isDragging ? 'cursor-grabbing' : isHovered ? 'cursor-grab' : 'cursor-default'}"

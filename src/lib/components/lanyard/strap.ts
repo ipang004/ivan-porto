@@ -1,10 +1,33 @@
 import * as THREE from 'three';
 
 export function createLanyardStrap(loopApex: THREE.Vector3, loopHalfWidth: number, ribbonWidth: number = 0.105) {
+	// Tiny 64x64 procedural woven nylon texture (generated once, negligible RAM)
+	const weaveCanvas = document.createElement('canvas');
+	weaveCanvas.width = 64;
+	weaveCanvas.height = 64;
+	const wCtx = weaveCanvas.getContext('2d')!;
+	wCtx.fillStyle = '#181a20';
+	wCtx.fillRect(0, 0, 64, 64);
+	for (let y = 0; y < 64; y += 4) {
+		wCtx.fillStyle = y % 8 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.22)';
+		wCtx.fillRect(0, y, 64, 2);
+	}
+	for (let x = 0; x < 64; x += 6) {
+		wCtx.fillStyle = 'rgba(255,255,255,0.03)';
+		wCtx.fillRect(x, 0, 1, 64);
+	}
+	const weaveTex = new THREE.CanvasTexture(weaveCanvas);
+	weaveTex.wrapS = THREE.RepeatWrapping;
+	weaveTex.wrapT = THREE.RepeatWrapping;
+	weaveTex.repeat.set(2, 42);
+	weaveTex.colorSpace = THREE.SRGBColorSpace;
+
 	const strapMat = new THREE.MeshStandardMaterial({
-		color: 0x16181d,
-		roughness: 0.92,
-		metalness: 0.05,
+		map: weaveTex,
+		bumpMap: weaveTex,
+		bumpScale: 0.008,
+		roughness: 0.88,
+		metalness: 0.04,
 		side: THREE.DoubleSide
 	});
 
@@ -152,6 +175,7 @@ export function createLanyardStrap(loopApex: THREE.Vector3, loopHalfWidth: numbe
 		dispose: () => {
 			geom.dispose();
 			loopGeom.dispose();
+			weaveTex.dispose();
 			strapMat.dispose();
 		}
 	};
