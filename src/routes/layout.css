@@ -200,13 +200,18 @@ body.has-cursor * {
 	overflow: hidden;
 }
 
-.ag-mask-hidden {
+.ag-mask-inner {
+	display: block;
+	transition: transform 0.85s var(--ease-enter);
+	transition-delay: inherit;
+}
+
+.ag-mask-hidden > .ag-mask-inner {
 	transform: translate3d(0, 108%, 0);
 }
 
-.ag-mask-visible {
+.ag-mask-visible > .ag-mask-inner {
 	transform: translate3d(0, 0, 0);
-	transition: transform 0.85s var(--ease-enter);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,8 +28,8 @@
 	<div class="hairline" aria-hidden="true"></div>
 	<h2 class="sec-title">
 		{#each lines as line, i (line + i)}
-			<span class="ag-mask-wrap">
-				<span class="block" use:reveal={{ mode: 'mask', delay: i * 60 }}>{line}</span>
+			<span class="ag-mask-wrap" use:reveal={{ mode: 'mask', delay: i * 60 }}>
+				<span class="ag-mask-inner">{line}</span>
 			</span>
 		{/each}
 	</h2>
