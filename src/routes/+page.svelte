@@ -3,7 +3,7 @@
 	import Loader from '$lib/components/ui/Loader.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
 	import SectionDivider from '$lib/components/layout/SectionDivider.svelte';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
+	import Hero from '$lib/components/hero/Hero.svelte';
 	import StackSection from '$lib/components/sections/StackSection.svelte';
 	import ProjectsSection from '$lib/components/sections/ProjectsSection.svelte';
 	import CredentialsSection from '$lib/components/sections/CredentialsSection.svelte';
@@ -11,7 +11,7 @@
 	import ContactSection from '$lib/components/sections/ContactSection.svelte';
 	import ProjectModal from '$lib/components/modals/ProjectModal.svelte';
 	import CredentialModal from '$lib/components/modals/CredentialModal.svelte';
-	import { credentials, navItems, profile, projects, stackRow1 } from '$lib/data';
+	import { credentials, navItems, profile, projects, stackRow1, stackRow2 } from '$lib/data';
 	import type { Credential, Project } from '$lib/types/portfolio';
 
 	let activeSection = $state('about');
@@ -66,7 +66,7 @@
 <Nav {activeSection} items={navItems} {profile} onNavigate={scrollTo} />
 
 <main class="min-h-screen text-[var(--ink)] relative overflow-x-clip" data-hero-play={heroPlay}>
-	<HeroSection {profile} onNavigate={scrollTo} />
+	<Hero {profile} {stackRow1} {stackRow2} play={heroPlay} onNavigate={scrollTo} />
 	<SectionDivider />
 
 	<StackSection />
