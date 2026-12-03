@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { fade, scale } from 'svelte/transition';
-	import { getSkillIconUrl } from '$lib/data';
 	import type { Project } from '$lib/types/portfolio';
 
 	let {
@@ -35,13 +34,14 @@
 	}
 
 	$effect(() => {
+		if (typeof document === 'undefined') return;
 		if (open) {
-			document.body.style.overflow = 'hidden';
+			document.body.classList.add('locked');
 		} else {
-			document.body.style.overflow = '';
+			document.body.classList.remove('locked');
 		}
 		return () => {
-			document.body.style.overflow = '';
+			document.body.classList.remove('locked');
 		};
 	});
 </script>
@@ -53,48 +53,57 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
 		transition:fade={{ duration: 150 }}
-		class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+		class="fixed inset-0 z-[130] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
+		role="dialog"
+		tabindex="-1"
+		aria-modal="true"
+		aria-label="{project.name} details"
 		onclick={(e) => e.target === e.currentTarget && close()}
 	>
 		<div
-			transition:scale={{ duration: 150, start: 0.97 }}
-			class="relative w-full max-w-3xl rounded-xl overflow-hidden bg-white border border-zinc-200 shadow-2xl flex flex-col max-h-[90vh]"
+			transition:scale={{ duration: 180, start: 0.96 }}
+			class="relative w-full max-w-3xl rounded-[20px] overflow-hidden bg-[var(--paper)] border border-[var(--line)] shadow-2xl flex flex-col max-h-[90vh]"
 		>
-			<div class="px-5 py-3.5 border-b border-zinc-200 flex items-center justify-between bg-zinc-50/80">
-				<span class="text-xs font-mono text-zinc-600">
-					{project.environment ?? 'Project'}
+			<div class="px-6 py-4 bg-[#141418] text-[var(--paper)] flex items-center justify-between">
+				<span class="mono-label text-[var(--lime)]">
+					ACCESS FILE // {project.environment ?? 'PROJECT'}
 				</span>
 				<button
+					type="button"
 					onclick={close}
-					class="w-7 h-7 rounded-md hover:bg-zinc-200/70 flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
+					class="mono-label px-3 py-1 rounded-full border border-white/20 text-white hover:bg-[var(--lime)] hover:text-[var(--ink)] transition-colors cursor-pointer"
 					aria-label="Close modal"
 				>
-					✕
+					CLOSE [ESC]
 				</button>
 			</div>
 
 			<div class="overflow-y-auto flex-1">
 				{#if images.length > 0}
-					<div class="relative bg-zinc-100 border-b border-zinc-200">
+					<div class="relative bg-[#141418] border-b border-[var(--line)]">
 						<div class="aspect-16/10 w-full flex items-center justify-center p-4">
 							<img
 								src={images[currentIndex]}
 								alt="Screenshot {project.name} {currentIndex + 1}"
-								class="max-w-full max-h-full object-contain"
+								width="960"
+								height="600"
+								class="max-w-full max-h-full object-contain rounded-[10px]"
 							/>
 						</div>
 
 						{#if images.length > 1}
 							<button
+								type="button"
 								onclick={prev}
-								class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-zinc-800 cursor-pointer"
+								class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[var(--paper)] text-[var(--ink)] flex items-center justify-center cursor-pointer"
 								aria-label="Previous image"
 							>
 								←
 							</button>
 							<button
+								type="button"
 								onclick={next}
-								class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-zinc-800 cursor-pointer"
+								class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[var(--paper)] text-[var(--ink)] flex items-center justify-center cursor-pointer"
 								aria-label="Next image"
 							>
 								→
@@ -103,22 +112,19 @@
 					</div>
 				{/if}
 
-				<div class="p-6 space-y-5">
-					<h2 class="text-xl font-semibold text-zinc-900">{project.name}</h2>
-					<p class="text-sm leading-relaxed text-zinc-600">
+				<div class="p-6 sm:p-8 space-y-5">
+					<h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)]">
+						{project.name}
+					</h2>
+					<p class="text-base leading-relaxed text-[var(--muted)]">
 						{project.detail ?? project.description}
 					</p>
 
-					<div class="space-y-2.5">
-						<p class="text-xs font-mono text-zinc-500">Tech Stack</p>
-						<img
-							src={getSkillIconUrl(project.stackIcons)}
-							alt="Tech stack: {project.stackIcons.join(', ')}"
-							class="h-7"
-						/>
-						<div class="flex flex-wrap gap-1.5 pt-1">
+					<div class="space-y-2.5 pt-2 border-t border-[var(--line)]">
+						<p class="mono-label text-[var(--muted)]">Tech Stack</p>
+						<div class="flex flex-wrap gap-2">
 							{#each project.tags as tag (tag)}
-								<span class="text-[11px] font-mono text-zinc-600 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded-md">
+								<span class="mono-label text-[11px] text-[var(--ink)] bg-white/75 border border-[var(--line)] px-3 py-1 rounded-full">
 									{tag}
 								</span>
 							{/each}
@@ -127,12 +133,13 @@
 				</div>
 			</div>
 
-			<div class="px-6 py-4 border-t border-zinc-200 bg-zinc-50/70 flex items-center justify-between">
+			<div class="px-6 py-4 border-t border-[var(--line)] bg-[var(--paper-alt)] flex items-center justify-between">
 				<button
+					type="button"
 					onclick={close}
-					class="text-xs text-zinc-600 hover:text-zinc-900 transition-colors cursor-pointer"
+					class="mono-label text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
 				>
-					Close
+					Dismiss
 				</button>
 
 				{#if project.href && project.href !== '#'}
@@ -140,9 +147,12 @@
 						href={project.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-black text-white font-medium text-xs transition-colors"
+						class="inline-flex items-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-[var(--ink)] text-white font-medium text-sm transition-transform hover:scale-[1.02]"
 					>
-						Visit Site ↗
+						<span>Visit Live Site</span>
+						<span class="w-8 h-8 rounded-full bg-[var(--lime)] text-[var(--ink)] grid place-items-center">
+							↗
+						</span>
 					</a>
 				{/if}
 			</div>
