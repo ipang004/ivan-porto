@@ -27,18 +27,15 @@
 		activeIndex = index;
 	}
 
-	function getMonogram(issuer: string): string {
-		return issuer
-			.split(/\s+/)
-			.filter(Boolean)
-			.slice(0, 2)
-			.map((w) => w[0]?.toUpperCase() ?? '')
-			.join('');
-	}
-
 	function formatBadgeId(index: number, item: Credential): string {
 		const prefix = item.category.slice(0, 3).toUpperCase();
 		return `${prefix}-${item.date}-${String(index + 1).padStart(2, '0')}`;
+	}
+
+	function categoryLabel(category: Credential['category']): string {
+		if (category === 'pkl') return 'Internship';
+		if (category === 'award') return 'Award';
+		return 'Certificate';
 	}
 
 	function categoryColors(category: Credential['category']): { bg: string; fg: string } {
@@ -113,19 +110,18 @@
 										<span class="pass-face pass-front">
 											<span class="pass-panel">
 												<span class="pass-head">
-													<span class="pass-mono-group">
-														<span class="monogram">{getMonogram(item.issuer)}</span>
-														<span class="pass-meta-stack">
-															<span class="mono-label pass-serial">{formatBadgeId(i, item)}</span>
-															<span class="mono-label pass-yr">ISSUED {item.date}</span>
+													<span class="pass-index-group">
+														<span class="pass-dot" aria-hidden="true"></span>
+														<span class="mono-label pass-index">
+															{String(i + 1).padStart(2, '0')} &middot; {item.date}
 														</span>
 													</span>
 													<span
-														class="cat-sticker mono-label"
+														class="cat-pill mono-label"
 														style:background-color={catColor.bg}
 														style:color={catColor.fg}
 													>
-														{item.category}
+														{categoryLabel(item.category)}
 													</span>
 												</span>
 
@@ -494,49 +490,35 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 8px;
+		padding-bottom: 10px;
+		border-bottom: 1px solid rgba(17, 17, 20, 0.08);
 	}
 
-	.pass-mono-group {
-		display: flex;
+	.pass-index-group {
+		display: inline-flex;
 		align-items: center;
-		gap: 10px;
+		gap: 8px;
 	}
 
-	.monogram {
-		width: 38px;
-		height: 38px;
-		border-radius: 10px;
-		background: var(--ink);
-		color: var(--lime);
-		display: grid;
-		place-items: center;
-		font-weight: 700;
-		font-size: 14px;
+	.pass-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #16a34a;
 		flex-shrink: 0;
 	}
 
-	.pass-meta-stack {
-		display: flex;
-		flex-direction: column;
-		gap: 1px;
-	}
-
-	.pass-serial {
-		font-size: 10px;
+	.pass-index {
+		font-size: 11px;
 		color: var(--ink);
+		letter-spacing: 0.06em;
 	}
 
-	.pass-yr {
-		font-size: 9px;
-		color: var(--muted);
-	}
-
-	.cat-sticker {
+	.cat-pill {
 		padding: 4px 10px;
 		border-radius: 9999px;
-		border: 2px solid #ffffff;
 		font-size: 10px;
-		box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.3);
+		letter-spacing: 0.06em;
 	}
 
 	.pass-preview {
