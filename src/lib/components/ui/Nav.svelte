@@ -87,13 +87,13 @@
 {#if menuOpen}
 	<div id="mobile-nav-overlay" class="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
 		<div class="mobile-top ag-container">
-			<span class="mono-label text-[var(--lime)]">ACCESS MENU</span>
+			<span class="mono-label text-[var(--lime)]">Menu</span>
 			<button
 				type="button"
-				class="mobile-close mono-label"
+				class="mobile-close"
 				onclick={() => (menuOpen = false)}
 			>
-				CLOSE [ESC]
+				Close
 			</button>
 		</div>
 
@@ -224,6 +224,8 @@
 		color: var(--paper);
 		padding: 6px 14px;
 		border-radius: 9999px;
+		font-size: 13px;
+		font-weight: 500;
 		cursor: pointer;
 	}
 	.mobile-links {

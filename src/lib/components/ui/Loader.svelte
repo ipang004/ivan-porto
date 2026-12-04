@@ -22,13 +22,11 @@
 	let barActive = $state(false);
 	let timers: ReturnType<typeof setTimeout>[] = [];
 
-	const idSlug = $derived(profile.name.toUpperCase().replace(/\s+/g, '-'));
-	const roleSlug = $derived(profile.role.toUpperCase().replace(/\s+/g, '-'));
 	const stackLine = $derived(
 		topTechs
 			.slice(0, 3)
-			.map((t) => t.name.toUpperCase())
-			.join(' / ')
+			.map((t) => t.name)
+			.join(', ')
 	);
 
 	interface LoaderLine {
@@ -38,11 +36,11 @@
 	}
 
 	const lines = $derived<LoaderLine[]>([
-		{ prefix: '> scanning badge ...', value: '' },
-		{ prefix: '> id     : ', value: idSlug },
-		{ prefix: '> role   : ', value: roleSlug },
-		{ prefix: '> stack  : ', value: stackLine },
-		{ prefix: '> ', value: 'ACCESS GRANTED', highlight: true }
+		{ prefix: 'Loading portfolio...', value: '' },
+		{ prefix: 'Name   : ', value: profile.name },
+		{ prefix: 'Role   : ', value: profile.role },
+		{ prefix: 'Stack  : ', value: stackLine },
+		{ prefix: '', value: 'Welcome.', highlight: true }
 	]);
 
 	function clearTimers() {
