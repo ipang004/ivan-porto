@@ -75,3 +75,19 @@
 - **Reduced motion**: Loader skipped automatically (`visible: false`), lanyard hangs statically while staying interactive, stickers render statically, scroll/marquee loops disabled.
 - **Checks**: `npm run check` (`0` errors, `0` warnings), `eslint` on all new/modified files (`0` errors), `vitest` (`rope.spec.ts` 3/3 passed), `npm run build` passed.
 - **Note on pre-existing files**: `src/lib/components/ui/button/button.svelte` (pre-existing unused shadcn component) still has a pre-existing `svelte/no-navigation-without-resolve` lint error and was left untouched per scope rules. `Redesign kit/` was left untracked and excluded from commits.
+
+## Journey Cards Redesign ("Service Record Cards")
+
+### Key Decisions
+- **Scope**: Refactored only the Journey entry cards (`src/lib/components/sections/Journey.svelte`, `src/lib/components/sections/journey/*`, and shared `src/lib/components/ui/PhotoLightbox.svelte`). Left the vertical SVG rope drawing logic, scroll progress math, lime active node, routes, data, and types untouched.
+- **Attachment & Visual Family**: Each card attaches to its rope node via a short black lanyard strap, metallic clip SVG, and side slot tab (matching the Hero ID badge hardware DNA), with a clean printed surface (`#f6f4ec`, `1.5px` ink border, subtle hard offset shadow), subtle footer barcode + `REC // JRN-<year>-<nn>`, and restrained proportions (`max-width: 560px`).
+- **Uncropped Photo Print & Lightbox**: Replaced fixed-height `object-fit: cover` crops with `PhotoPrint.svelte` using intrinsic aspect ratio + `object-fit: contain` over a blurred scaled backdrop (`max-height: min(36vh, 270px)`), guaranteeing heads and certificate edges are never cropped. Clicking or pressing `Enter` opens `PhotoLightbox.svelte` with `Esc` close, arrow navigation for multi-photo arrays, focus trap, and focus return.
+- **Ghost Year Placement**: Moved the outlined year numeral out of the card header into the opposite empty timeline gutter on desktop (`position: sticky` with subtle scroll parallax) and to the clipped bottom-right corner on mobile (`<= 900px`), eliminating all text overlap.
+- **Scroll-Linked Motion**: Single shared scroll + rAF loop in `Journey.svelte` drives gentle scroll-velocity pendulum swing (`max ±3.5deg` desktop / `±1.8deg` mobile, damped spring) and subtle photo/year parallax (`±8px` / `±14px`) only for cards in view, with one-shot entrance animations and full `prefers-reduced-motion` support.
+
+### Missing Data Fields & Fallbacks Used
+- **Status (`IN PROGRESS` / `COMPLETED`) & Duration**: Not present on `Milestone`; derived deterministically in `journeyMeta.ts` by parsing `period` (omits the stamp cleanly if `period` cannot be parsed).
+- **Record Code (`REC // JRN-<year>-<nn>`)**: Derived from the extracted start year in `period` and 1-based entry index.
+- **Photo Caption / Alt & Intrinsic Dimensions**: Falls back from `backDesc` to `title`; known dimensions for bundled assets are mapped in `journeyMeta.ts` and updated on `onload` for zero CLS.
+- **Multi-photo (`photos[]`) & Skill Chips (`skills[]` / `tags[]`)**: Supported optionally in `JourneyCardInput` without altering `Milestone` in `src/lib/types/portfolio.ts`; omitted when absent.
+- **QA**: Verified before/after screenshots (`design-qa/journey-cards/`) at `1440px`, `1024px`, `768px`, and `390px` (zero horizontal overflow), plus edge-case tests (no image, portrait, landscape, 3-photo stack, long title/description, ongoing `"Present"`, unparseable date, 1 vs 6 entries), keyboard lightbox focus-return, and `prefers-reduced-motion`.
