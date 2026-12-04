@@ -153,7 +153,6 @@
 		max-width: 560px;
 		perspective: 1100px;
 		transform: rotate(var(--swing-deg, 0deg));
-		will-change: transform;
 		transition: opacity 0.4s var(--ease-enter);
 	}
 

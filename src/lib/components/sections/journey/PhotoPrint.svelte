@@ -147,7 +147,6 @@
 
 	.print-parallax {
 		transform: translate3d(0, var(--photo-py, 0px), 0);
-		will-change: transform;
 	}
 
 	.photo-print {
@@ -190,15 +189,15 @@
 		border-radius: 5px;
 	}
 
-	/* Blurred scaled copy as letterbox backdrop so there is zero cropping */
+	/* Lightweight blurred backdrop so there is zero cropping without heavy GPU memory */
 	.print-backdrop {
 		position: absolute;
-		inset: -12%;
-		width: 124%;
-		height: 124%;
+		inset: -8%;
+		width: 116%;
+		height: 116%;
 		object-fit: cover;
-		filter: blur(18px) saturate(0.85) brightness(0.75);
-		transform: scale(1.08);
+		filter: blur(10px) brightness(0.75);
+		opacity: 0.7;
 		pointer-events: none;
 		user-select: none;
 	}

@@ -88,6 +88,7 @@
 
 		let lastScrollY = window.scrollY;
 		let lastScrollTime = performance.now();
+		let lastAppliedScrollY = -1;
 		let scrollVelocity = 0; // px per frame-equivalent
 
 		function measureLayout() {
@@ -131,24 +132,32 @@
 		function onResize() {
 			measureLayout();
 			updateRopeProgress();
+			lastAppliedScrollY = -1;
+			if (inView) startLoop();
 		}
 
 		function onVisibilityChange() {
 			hidden = document.hidden;
+			if (hidden && rafId) {
+				cancelAnimationFrame(rafId);
+				rafId = 0;
+			}
 		}
 
-		function frame(now: number) {
+		function frame() {
 			rafId = 0;
 			if (!inView || hidden) return;
 
 			// Decay scroll velocity when scrolling stops
-			scrollVelocity *= 0.86;
+			scrollVelocity *= 0.85;
 			if (Math.abs(scrollVelocity) < 0.02) scrollVelocity = 0;
 
 			const maxSwing = isMobile ? 1.8 : 3.5;
-			const ambientAmp = isMobile ? 0.12 : 0.22;
 			const sy = window.scrollY;
+			const scrollChanged = sy !== lastAppliedScrollY;
+			lastAppliedScrollY = sy;
 			const viewCenter = sy + vh * 0.5;
+			let stillMoving = scrollVelocity !== 0;
 
 			for (let i = 0; i < entryEls.length; i++) {
 				const el = entryEls[i];
@@ -156,28 +165,35 @@
 
 				// Alternating sign gives left/right cards natural opposite pendulum feel
 				const dir = i % 2 === 0 ? 1 : -1;
-				const scrollTarget = Math.max(
-					-maxSwing,
-					Math.min(maxSwing, scrollVelocity * 0.09 * dir)
-				);
-				const ambient = Math.sin(now * 0.0014 + i * 1.9) * ambientAmp;
-				const target = scrollTarget + ambient;
+				const target = Math.max(-maxSwing, Math.min(maxSwing, scrollVelocity * 0.09 * dir));
 
-				// Damped spring (k ~ 0.1, damping ~ 0.12)
+				// Damped spring (k = 0.1, damping = 0.14) that settles cleanly to 0
 				const force = (target - angles[i]) * 0.1;
-				velocities[i] = (velocities[i] + force) * (1 - 0.12);
+				velocities[i] = (velocities[i] + force) * 0.86;
 				angles[i] += velocities[i];
 
-				el.style.setProperty('--swing-deg', `${angles[i].toFixed(3)}deg`);
+				if (Math.abs(angles[i]) > 0.015 || Math.abs(velocities[i]) > 0.015) {
+					stillMoving = true;
+					el.style.setProperty('--swing-deg', `${angles[i].toFixed(2)}deg`);
+				} else if (angles[i] !== 0 || velocities[i] !== 0) {
+					angles[i] = 0;
+					velocities[i] = 0;
+					el.style.setProperty('--swing-deg', '0deg');
+				}
 
-				// Subtle photo print parallax (+-8px) & gutter year parallax (+-14px)
-				const center = entryCenters[i] ?? viewCenter;
-				const norm = Math.max(-1, Math.min(1, (center - viewCenter) / Math.max(1, vh * 0.85)));
-				el.style.setProperty('--photo-py', `${(norm * 8).toFixed(2)}px`);
-				el.style.setProperty('--year-py', `${(norm * -14).toFixed(2)}px`);
+				// Update parallax only when scroll position actually changed
+				if (scrollChanged) {
+					const center = entryCenters[i] ?? viewCenter;
+					const norm = Math.max(-1, Math.min(1, (center - viewCenter) / Math.max(1, vh * 0.85)));
+					el.style.setProperty('--photo-py', `${(norm * 8).toFixed(1)}px`);
+					el.style.setProperty('--year-py', `${(norm * -14).toFixed(1)}px`);
+				}
 			}
 
-			rafId = requestAnimationFrame(frame);
+			// Stop rAF completely once settled (0% idle CPU usage)
+			if (stillMoving) {
+				rafId = requestAnimationFrame(frame);
+			}
 		}
 
 		function startLoop() {
@@ -418,7 +434,6 @@
 		color: transparent;
 		-webkit-text-stroke: 1.5px rgba(17, 17, 20, 0.11);
 		transform: translate3d(0, var(--year-py, 0px), 0);
-		will-change: transform;
 		transition: -webkit-text-stroke-color 0.4s ease;
 	}
 	.gutter-year.active .gutter-year-num {
