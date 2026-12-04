@@ -1,0 +1,37 @@
+import type { Milestone } from '$lib/types/portfolio';
+
+export const journey: Milestone[] = [
+	{
+		type: 'education',
+		title: 'Vocational High School',
+		subtitle: 'Software Engineering Major',
+		place: 'SMKN 17 Jakarta',
+		period: 'July 2023 — June 2026',
+		description:
+			'Completed a three-year vocational program in Software Engineering, with a focus on web development, databases, and software development fundamentals. Actively participated in the Web Technologies category of the Vocational High School Skills Competition (LKS) and various school projects.',
+		photo: '/photos/education.jpeg',
+		backDesc: 'Ivan Maldini · SMKN 17 Jakarta, Software Engineering'
+	},
+	{
+		type: 'internship',
+		title: 'School Internship Program',
+		subtitle: 'Web Developer Intern',
+		place: 'PT Yapindo Jaya Abadi',
+		period: 'December 2025 — May 2026',
+		description:
+			'Completed a web development internship with a focus on frontend development and operational support. Built several internal web applications from scratch, created UI/UX design assets in Figma, and supported system data management to ensure accuracy.',
+		photo: '/certificate/PKL.png',
+		backDesc: 'Ivan Maldini · Web Developer Intern @ PT Yapindo Jaya Abadi'
+	},
+	{
+		type: 'work',
+		title: 'Frontend Developer',
+		subtitle: 'Working as a Frontend Developer',
+		place: 'PT Yapindo Jaya Abadi',
+		period: 'June 2026 — Present',
+		description:
+			'Joined the company as a Frontend Developer after completing the internship. Contributed to building new web applications from scratch, refactoring existing code to improve maintainability and performance, and collaborating with cross-functional teams to develop and maintain production features.',
+		photo: '/photos/work.jpeg',
+		backDesc: 'Ivan Maldini · Frontend Developer @ PT Yapindo Jaya Abadi'
+	}
+];
