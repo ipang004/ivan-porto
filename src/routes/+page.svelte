@@ -82,6 +82,9 @@
 		projectCount={projects.length}
 		stackCount={stackRow1.length + stackRow2.length}
 		credentialCount={credentials.length}
+		coreStack={stackRow1}
+		milestones={journey}
+		{socialLinks}
 	/>
 
 	<Stack coreStack={stackRow1} toolingStack={stackRow2} />

@@ -61,7 +61,7 @@
 			hour12: false
 		});
 		const tick = () => {
-			clockText = `${profile.location}  ${fmt.format(new Date())} WIB`;
+			clockText = `${profile.location}, ${fmt.format(new Date())} WIB`;
 		};
 		tick();
 		const timer = setInterval(tick, 1000);
@@ -111,9 +111,8 @@
 
 	<div bind:this={innerEl} class="inner ag-container">
 		<div class="meta rr" style="--d:100">
-			<span>({profile.role})</span>
+			<span>{profile.role}</span>
 			<span class="live">
-				<i aria-hidden="true"></i>
 				<b>{clockText || profile.location}</b>
 			</span>
 			<span class="meta-year">Portfolio &rsquo;{shortYear}</span>
@@ -205,14 +204,6 @@
 	}
 	.meta .live b {
 		font-weight: 500;
-	}
-	.meta .live i {
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: #16a34a;
-		box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
-		animation: ag-pulse 2s infinite;
 	}
 	.mid {
 		max-width: 430px;

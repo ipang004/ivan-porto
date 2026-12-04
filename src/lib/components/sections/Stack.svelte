@@ -207,24 +207,24 @@
 			index="02"
 			label="Stack"
 			title={['Tools &', 'stack.']}
-			meta="{allStickers.length} TECHNOLOGIES"
+			meta="{allStickers.length} tools"
 		/>
 
 		<div class="group-bar">
 			<div class="group-pills">
-				<span class="mono-label group-tag">01 // CORE &amp; LANGUAGES ({coreStack.length})</span>
-				<span class="mono-label group-tag">02 // TOOLING &amp; WORKFLOW ({toolingStack.length})</span>
+				<span class="group-tag">Core &amp; Languages ({coreStack.length})</span>
+				<span class="group-tag">Tooling &amp; Workflow ({toolingStack.length})</span>
 			</div>
 			{#if usePhysics}
-				<button type="button" class="drop-btn mono-label" onclick={dropStickers} data-cursor="link">
-					&#8635; Re-drop tray
+				<button type="button" class="drop-btn" onclick={dropStickers} data-cursor="link">
+					&#8635; Drop again
 				</button>
 			{/if}
 		</div>
 
 		{#if usePhysics}
 			<div bind:this={trayEl} class="tray" aria-label="Interactive technology sticker tray">
-				<span class="tray-hint mono-label" aria-hidden="true">DRAG &amp; TOSS STICKERS</span>
+				<span class="tray-hint" aria-hidden="true">Drag &amp; toss</span>
 				{#each allStickers as item, i (item.id)}
 					<div
 						bind:this={stickerEls[i]}
@@ -300,13 +300,11 @@
 	.group-pills {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 10px;
+		gap: 20px;
 	}
 	.group-tag {
-		padding: 6px 14px;
-		border-radius: 9999px;
-		border: 1px solid var(--line);
-		background: rgba(255, 255, 255, 0.45);
+		font-size: 13.5px;
+		font-weight: 500;
 		color: var(--muted);
 	}
 	.drop-btn {
@@ -315,6 +313,8 @@
 		border: 1px solid var(--ink);
 		background: var(--ink);
 		color: var(--paper);
+		font-size: 13px;
+		font-weight: 500;
 		cursor: pointer;
 		transition:
 			background-color 0.25s ease,
@@ -338,6 +338,8 @@
 		position: absolute;
 		top: 20px;
 		left: 24px;
+		font-size: 13px;
+		font-weight: 500;
 		color: rgba(17, 17, 20, 0.36);
 		pointer-events: none;
 	}

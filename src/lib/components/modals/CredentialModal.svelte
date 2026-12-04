@@ -58,10 +58,14 @@
 				<div class="space-y-4">
 					<div class="flex items-start justify-between gap-3">
 						<div>
-							<span class="mono-label inline-block px-2.5 py-0.5 rounded-full bg-[var(--lime)] text-[var(--ink)] text-[10px]">
-								{credential.category}
+							<span class="mono-label text-[11px] text-[var(--accent)]">
+								{credential.category === 'pkl'
+									? 'Internship'
+									: credential.category === 'award'
+										? 'Award'
+										: 'Certificate'}
 							</span>
-							<h3 class="text-xl font-semibold text-[var(--ink)] leading-snug mt-2">
+							<h3 class="text-xl font-semibold text-[var(--ink)] leading-snug mt-1">
 								{credential.title}
 							</h3>
 						</div>

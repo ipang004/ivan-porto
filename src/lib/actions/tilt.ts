@@ -14,6 +14,7 @@ export function tilt(node: HTMLElement, options: TiltOptions = {}) {
 	let perspective = options.perspective ?? 900;
 
 	function onPointerMove(e: PointerEvent) {
+		if (maxDeg <= 0) return;
 		const rect = node.getBoundingClientRect();
 		const px = (e.clientX - rect.left) / rect.width;
 		const py = (e.clientY - rect.top) / rect.height;
@@ -35,6 +36,10 @@ export function tilt(node: HTMLElement, options: TiltOptions = {}) {
 		update(next: TiltOptions = {}) {
 			maxDeg = next.maxDeg ?? 8;
 			perspective = next.perspective ?? 900;
+			if (maxDeg <= 0) {
+				node.style.transform = '';
+				node.style.setProperty('--sheen-x', '50%');
+			}
 		},
 		destroy() {
 			node.removeEventListener('pointermove', onPointerMove);

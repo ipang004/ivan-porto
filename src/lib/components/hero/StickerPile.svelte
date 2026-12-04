@@ -41,9 +41,7 @@
 			pick('svelte', 'SvelteKit'),
 			pick('ts', 'TypeScript'),
 			pick('tailwind', 'Tailwind CSS'),
-			{ id: 'status', label: statusLabel, bg: '#d7ff3f', fg: '#111114' },
-			pick('vite', 'Vite'),
-			pick('git', 'Git')
+			{ id: 'status', label: statusLabel, bg: '#d7ff3f', fg: '#111114' }
 		];
 	});
 

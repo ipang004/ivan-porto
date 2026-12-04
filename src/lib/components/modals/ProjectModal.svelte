@@ -64,16 +64,16 @@
 			class="relative w-full max-w-3xl rounded-[20px] overflow-hidden bg-[var(--paper)] border border-[var(--line)] shadow-2xl flex flex-col max-h-[90vh]"
 		>
 			<div class="px-6 py-4 bg-[#141418] text-[var(--paper)] flex items-center justify-between">
-				<span class="mono-label text-[var(--lime)]">
-					ACCESS FILE // {project.environment ?? 'PROJECT'}
+				<span class="text-xs font-medium text-[var(--lime)]">
+					{project.environment ?? 'Project'}
 				</span>
 				<button
 					type="button"
 					onclick={close}
-					class="mono-label px-3 py-1 rounded-full border border-white/20 text-white hover:bg-[var(--lime)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+					class="text-xs font-medium px-3 py-1 rounded-full border border-white/20 text-white hover:bg-[var(--lime)] hover:text-[var(--ink)] transition-colors cursor-pointer"
 					aria-label="Close modal"
 				>
-					CLOSE [ESC]
+					Close
 				</button>
 			</div>
 
@@ -119,15 +119,11 @@
 						{project.detail ?? project.description}
 					</p>
 
-					<div class="space-y-2.5 pt-2 border-t border-[var(--line)]">
+					<div class="space-y-1.5 pt-3 border-t border-[var(--line)]">
 						<p class="mono-label text-[var(--muted)]">Tech Stack</p>
-						<div class="flex flex-wrap gap-2">
-							{#each project.tags as tag (tag)}
-								<span class="mono-label text-[11px] text-[var(--ink)] bg-white/75 border border-[var(--line)] px-3 py-1 rounded-full">
-									{tag}
-								</span>
-							{/each}
-						</div>
+						<p class="text-sm text-[var(--ink)] font-medium">
+							{project.tags.join(', ')}
+						</p>
 					</div>
 				</div>
 			</div>

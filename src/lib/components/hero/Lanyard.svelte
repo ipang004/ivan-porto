@@ -347,15 +347,15 @@
 			</span>
 
 			<span class="face back">
-				<span class="back-eyebrow">CLEARANCE</span>
+				<span class="back-eyebrow">Focus</span>
 				<span class="back-headline">Frontend &amp; Product UI.</span>
 				<ul class="back-list">
 					{#each clearanceItems as item (item)}
-						<li>&gt; {item}</li>
+						<li>&mdash; {item}</li>
 					{/each}
 				</ul>
 				<span class="barcode-back barcode-strip-lime" aria-hidden="true"></span>
-				<span class="back-foot">CLICK TO FLIP BACK</span>
+				<span class="back-foot">Click to flip back</span>
 			</span>
 		</span>
 	</button>

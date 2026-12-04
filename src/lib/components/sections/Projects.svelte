@@ -79,9 +79,9 @@
 	<div class="ag-container">
 		<SectionHeader
 			index="03"
-			label="Projects — {projects.length}"
+			label="Projects"
 			title={['Selected', 'work.']}
-			meta="PROJECT INDEX"
+			meta="{projects.length} projects"
 		/>
 
 		<!-- Desktop Editorial Index -->
@@ -114,11 +114,7 @@
 
 					<span class="proj-meta">
 						<span class="proj-env mono-label">{project.environment ?? 'Live'}</span>
-						<span class="proj-tags">
-							{#each project.tags.slice(0, 4) as tag (tag)}
-								<span class="proj-chip mono-label">{tag}</span>
-							{/each}
-						</span>
+						<span class="proj-tags">{project.tags.slice(0, 4).join(', ')}</span>
 					</span>
 
 					<span class="proj-arr" aria-hidden="true">&#8599;</span>
@@ -149,20 +145,16 @@
 							{:else}
 								<div class="thumb-fallback">{getInitials(project.name)}</div>
 							{/if}
-							<span class="m-badge mono-label">{String(i + 1).padStart(2, '0')} // {project.environment ?? 'Live'}</span>
 						</div>
 
 						<div class="m-body">
+							<span class="m-env mono-label">{project.environment ?? 'Live'}</span>
 							<div class="m-top">
 								<h3 class="m-title">{project.name}</h3>
 								<span class="m-arr" aria-hidden="true">&#8599;</span>
 							</div>
 							<p class="m-desc">{project.description}</p>
-							<div class="proj-tags">
-								{#each project.tags as tag (tag)}
-									<span class="proj-chip mono-label">{tag}</span>
-								{/each}
-							</div>
+							<p class="m-tags">{project.tags.join(', ')}</p>
 						</div>
 					</button>
 				</article>
@@ -279,18 +271,10 @@
 		font-size: 11px;
 	}
 	.proj-tags {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 6px;
-	}
-	.proj-chip {
-		padding: 4px 10px;
-		border-radius: 9999px;
-		border: 1px solid var(--line);
-		background: rgba(255, 255, 255, 0.6);
-		color: var(--ink);
-		font-size: 10px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--muted);
+		text-align: right;
 	}
 	.proj-arr {
 		display: grid;
@@ -393,21 +377,15 @@
 		aspect-ratio: 16 / 10;
 		object-fit: cover;
 	}
-	.m-badge {
-		position: absolute;
-		top: 12px;
-		left: 12px;
-		background: rgba(20, 20, 24, 0.86);
-		color: var(--lime);
-		padding: 4px 10px;
-		border-radius: 9999px;
-		font-size: 10px;
+	.m-env {
+		font-size: 11px;
+		color: var(--muted);
 	}
 	.m-body {
 		padding: 20px;
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: 8px;
 	}
 	.m-top {
 		display: flex;
@@ -438,8 +416,11 @@
 		line-height: 1.6;
 		color: var(--muted);
 	}
-	.m-body .proj-tags {
-		justify-content: flex-start;
+	.m-tags {
+		margin: 4px 0 0;
+		font-size: 12.5px;
+		line-height: 1.5;
+		color: var(--muted);
 	}
 
 	@media (max-width: 900px) {

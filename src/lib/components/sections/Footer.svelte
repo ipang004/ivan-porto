@@ -11,7 +11,6 @@
 
 	let clockText = $state('');
 	const year = new Date().getFullYear();
-	const shortYear = String(year).slice(-2);
 
 	onMount(() => {
 		const fmt = new Intl.DateTimeFormat('en-GB', {
@@ -22,7 +21,7 @@
 			hour12: false
 		});
 		const tick = () => {
-			clockText = `LOCAL TIME  ${fmt.format(new Date())} WIB`;
+			clockText = `Jakarta, ${fmt.format(new Date())} WIB`;
 		};
 		tick();
 		const timer = setInterval(tick, 1000);
@@ -37,12 +36,11 @@
 <footer class="ag-footer">
 	<div class="ag-container footer-in">
 		<div class="footer-left">
-			<span class="live-clock mono-label">
-				<i aria-hidden="true"></i>
+			<span class="live-clock">
 				<span>{clockText || profile.location}</span>
 			</span>
-			<span class="mono-label footer-copy">
-				Portfolio &rsquo;{shortYear} &middot; &copy; {year} {profile.name}
+			<span class="footer-copy">
+				&copy; {year} {profile.name}
 			</span>
 		</div>
 
@@ -94,18 +92,12 @@
 	.live-clock {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
+		font-size: 13px;
+		font-weight: 500;
 		color: var(--paper);
 	}
-	.live-clock i {
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: #16a34a;
-		box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
-		animation: ag-pulse 2s infinite;
-	}
 	.footer-copy {
+		font-size: 12.5px;
 		color: rgba(239, 236, 228, 0.56);
 	}
 	.top-btn {

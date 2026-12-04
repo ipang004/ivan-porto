@@ -55,7 +55,7 @@
 	<div class="ag-container contact-in">
 		<div class="contact-meta">
 			<span class="mono-label">(06) Contact</span>
-			<span class="mono-label text-[var(--lime)]">OPEN CHANNEL</span>
+			<span class="mono-label text-[var(--lime)]">Get in touch</span>
 		</div>
 		<div class="contact-hairline" aria-hidden="true"></div>
 
@@ -81,13 +81,13 @@
 
 				<button
 					type="button"
-					class="copy-btn mono-label"
+					class="copy-btn"
 					class:copied
 					onclick={copyEmail}
 					use:magnetic
 					data-cursor="link"
 				>
-					{copied ? '✓ COPIED TO CLIPBOARD' : 'COPY EMAIL'}
+					{copied ? 'Copied ✓' : 'Copy email'}
 				</button>
 			</div>
 		{/if}
@@ -186,11 +186,13 @@
 		border-color: var(--lime);
 	}
 	.copy-btn {
-		padding: 12px 20px;
+		padding: 11px 20px;
 		border-radius: 9999px;
 		border: 1px solid rgba(239, 236, 228, 0.25);
 		background: transparent;
 		color: var(--paper);
+		font-size: 13.5px;
+		font-weight: 500;
 		cursor: pointer;
 		transition:
 			background-color 0.25s ease,
